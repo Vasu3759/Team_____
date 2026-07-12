@@ -1,116 +1,85 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
-  /* Odoo Inspired Color Palette */
-  --color-primary: #714B67;
-  --color-primary-hover: #875A7B;
+  /* Odoo Enterprise Color Palette */
+  --color-background: #f9f9fb;
+  --color-foreground: #212529;
   
+  --color-primary: #714B67;
+  --color-primary-hover: #5C3D54;
   --color-secondary: #017E84;
-  --color-secondary-hover: #016266;
+  --color-secondary-hover: #016267;
+  
+  --color-success: #28a745;
+  --color-warning: #ffc107;
+  --color-danger: #dc3545;
+  --color-info: #17a2b8;
 
-  --color-background: #F9F9F9;
-  --color-surface: #FFFFFF;
-  --color-surface-hover: #F3F4F6;
-
-  --color-text-main: #111827;
-  --color-text-muted: #6B7280;
-  --color-border: #E5E7EB;
-
-  /* Status Colors */
-  --color-success: #28A745;
-  --color-success-bg: #E6F4EA;
-  --color-warning: #FFC107;
-  --color-warning-bg: #FFF8E1;
-  --color-danger: #DC3545;
-  --color-danger-bg: #FCE8E8;
-  --color-info: #17A2B8;
-  --color-info-bg: #E0F7FA;
-}
-
-/* Dark Mode Variables (Optional fallback) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #111827;
-    --color-surface: #1F2937;
-    --color-surface-hover: #374151;
-    --color-text-main: #F9FAFB;
-    --color-text-muted: #9CA3AF;
-    --color-border: #374151;
-  }
+  --color-border: #dee2e6;
+  --color-card-bg: #ffffff;
 }
 
 body {
   background-color: var(--color-background);
-  color: var(--color-text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: var(--color-foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
 }
 
-/* Custom Utilities for aesthetic */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.card {
-  background-color: var(--color-surface);
+/* Odoo-style Card */
+.glass-card, .card {
+  background: var(--color-card-bg);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: box-shadow 0.2s ease-in-out;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.card:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+.glass-card:hover, .card:hover {
+  box-shadow: 0 4px 6px rgba(0,0,0,0.08);
 }
 
-/* Odoo-style Inputs */
+/* Clean Enterprise Inputs */
 .input-field {
   width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  background-color: var(--color-surface);
-  color: var(--color-text-main);
-  transition: border-color 0.2s;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.25rem;
+  background: #ffffff;
+  border: 1px solid #ced4da;
+  color: var(--color-foreground);
+  transition: all 0.2s ease;
+  outline: none;
+  font-size: 0.95rem;
 }
 
 .input-field:focus {
-  outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(113, 75, 103, 0.1);
+  box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.15);
 }
 
-/* Odoo-style Buttons */
+/* Odoo Primary Button */
 .btn-primary {
   background-color: var(--color-primary);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 4px;
+  color: #ffffff;
   font-weight: 500;
-  transition: background-color 0.2s;
-  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.15s ease-in-out;
+  border: 1px solid transparent;
   cursor: pointer;
+  font-size: 0.95rem;
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-hover);
 }
 
-.btn-secondary {
-  background-color: transparent;
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary);
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-weight: 500;
-  transition: all 0.2s;
-  cursor: pointer;
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
-.btn-secondary:hover {
-  background-color: rgba(113, 75, 103, 0.05);
+/* Text styles */
+.text-gradient {
+  color: var(--color-primary);
 }
