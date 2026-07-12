@@ -39,7 +39,12 @@ The vision for AssetFlow is to simplify and digitize how organizations track, al
    npx prisma migrate dev --name init
    ```
 
-4. **Start the development server:**
+4. **Seed the database (Creates Super Admin):**
+   ```bash
+   node seed.js
+   ```
+
+5. **Start the development server:**
    ```bash
    npm run dev
    ```
