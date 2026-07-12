@@ -72,3 +72,27 @@ To ensure the team can work on their separate roles simultaneously without Git c
    * Operations Lead: `git checkout -b feature/resource-bookings`
 3. **Modular Development:** Because Next.js App Router uses folder-based routing, you will naturally be working in different directories under `app/`. E.g., The Admin lead will work in `app/admin/`, the Operations lead in `app/bookings/`, etc. This minimizes merge conflicts.
 4. **Merge to Main:** Once a screen is complete and tested, create a Pull Request on GitHub and merge it back into `main`.
+
+## UI Design System & Styling
+
+To maintain a consistent, premium aesthetic across the app, we are using an **Odoo-inspired Design System**. All core styles are defined as CSS variables in `src/app/globals.css`. 
+
+**Please use these pre-defined classes and variables rather than hardcoding colors!**
+
+### CSS Variables (Colors)
+Use these via the `var(--variable-name)` syntax in your CSS modules or inline styles:
+- `var(--color-primary)`: Dark Purple (`#714B67`) - Use for active states and primary buttons.
+- `var(--color-secondary)`: Teal (`#017E84`) - Use for accents.
+- `var(--color-background)`: Light Gray (`#F9F9F9`) - Main app background.
+- `var(--color-surface)`: Pure White (`#FFFFFF`) - Use for cards, modals, and input backgrounds.
+- `var(--color-text-main)`: Dark Text (`#111827`)
+- `var(--color-text-muted)`: Gray Text (`#6B7280`) - Use for subtitles/labels.
+- **Status Colors:** `var(--color-success)`, `var(--color-warning)`, `var(--color-danger)`, `var(--color-info)`.
+
+### Reusable Global Classes
+Just add these class names to your HTML elements (no extra CSS required):
+- `card`: Creates a white surface with a subtle border and hover shadow. Perfect for dashboard widgets or forms.
+- `input-field`: A clean, bordered text input that highlights purple on focus.
+- `btn-primary`: A solid purple button with hover effects.
+- `btn-secondary`: An outlined purple button with subtle hover effects.
+- `glass-panel`: A translucent, blurred background effect for modern overlapping UI elements.
